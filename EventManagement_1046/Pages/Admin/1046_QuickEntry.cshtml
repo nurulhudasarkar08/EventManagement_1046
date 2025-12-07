@@ -1,0 +1,56 @@
+﻿@page
+@model EventManagement_1046.Pages.Admin._1046_QuickEntryModel
+@{
+    ViewData["Title"] = "Quick Event Entry";
+}
+
+@* 
+PSEUDOCODE / PLAN:
+1. Ensure the VenueId input binds to a numeric value (likely an int) to avoid model binding/validation errors.
+2. Replace the free-text input with a numeric input using type="number", step="1" and min="1" so browsers enforce numeric entry.
+3. Keep the existing label and validation span so server-side validation messages still display.
+4. Preserve all other markup and client-side validation scripts.
+*@
+
+<h2>Quick Event Entry</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="NewEvent.Title" class="form-label"></label>
+        <input asp-for="NewEvent.Title" class="form-control" />
+        <span asp-validation-for="NewEvent.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NewEvent.Date" class="form-label"></label>
+        <input asp-for="NewEvent.Date" class="form-control" type="datetime-local" />
+        <span asp-validation-for="NewEvent.Date" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NewEvent.IsCanceled" class="form-label"></label>
+        <input asp-for="NewEvent.IsCanceled" class="form-check-input" type="checkbox" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NewEvent.VenueId" class="form-label"></label>
+        <input asp-for="NewEvent.VenueId" class="form-control" type="number" step="1" min="1" placeholder="Enter venue id" />
+        <span asp-validation-for="NewEvent.VenueId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NewEvent.Notes" class="form-label"></label>
+        <textarea asp-for="NewEvent.Notes" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Event</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
