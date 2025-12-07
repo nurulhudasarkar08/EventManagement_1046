@@ -1,5 +1,4 @@
-﻿using System;
-using EventManagement_1046.Models;
+﻿using EventManagement_1046.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 

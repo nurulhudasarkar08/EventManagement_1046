@@ -1,6 +1,4 @@
-using System;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc;
 
 namespace EventManagement_1046.Pages.Admin
 {
